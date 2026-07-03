@@ -1,0 +1,659 @@
+/* Launchpad Premium CSS Design System */
+:root {
+  /* Workspace Defaults (Midnight Dark Theme) */
+  --bg-workspace: #0b0f19;
+  --bg-card: rgba(20, 27, 45, 0.65);
+  --bg-card-hover: rgba(28, 38, 62, 0.8);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-focus: #3b82f6;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --accent-primary: #3b82f6; /* Electric Blue */
+  --accent-secondary: #8b5cf6; /* Cyber Purple */
+  --accent-success: #10b981; /* Emerald */
+  --accent-warning: #f59e0b; /* Amber */
+  --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --gradient-glow: rgba(59, 130, 246, 0.15);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  box-sizing: border-box;
+}
+
+/* Workspace Theme Modifier Classes */
+.app-container.theme-midnight {
+  --bg-workspace: #0b0f19;
+  --bg-card: rgba(20, 27, 45, 0.65);
+  --bg-card-hover: rgba(28, 38, 62, 0.8);
+  --border-focus: #3b82f6;
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --gradient-glow: rgba(59, 130, 246, 0.15);
+}
+
+.app-container.theme-green {
+  --bg-workspace: #05140b;
+  --bg-card: rgba(13, 36, 21, 0.65);
+  --bg-card-hover: rgba(20, 56, 33, 0.8);
+  --border-focus: #10b981;
+  --accent-primary: #10b981;
+  --accent-secondary: #059669;
+  --gradient-main: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  --gradient-glow: rgba(16, 185, 129, 0.15);
+}
+
+.app-container.theme-cyan {
+  --bg-workspace: #05151e;
+  --bg-card: rgba(12, 38, 54, 0.65);
+  --bg-card-hover: rgba(18, 59, 83, 0.8);
+  --border-focus: #06b6d4;
+  --accent-primary: #06b6d4;
+  --accent-secondary: #0891b2;
+  --gradient-main: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --gradient-glow: rgba(6, 182, 212, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-workspace);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-workspace);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px 0 var(--gradient-glow);
+}
+
+/* Main Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(11, 15, 25, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--accent-primary);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 550px 1fr;
+  flex: 1;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+/* Left Panel - Wizard/Form */
+.workspace-left {
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: linear-gradient(180deg, rgba(11,15,25,0) 0%, rgba(20,27,45,0.2) 100%);
+}
+
+/* Right Panel - Real-time Preview */
+.workspace-right {
+  background-color: #0f172a;
+  overflow-y: auto;
+  padding: 3rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Premium Button Styling */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: var(--font-sans);
+}
+
+.btn-primary {
+  background: var(--gradient-main);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+  opacity: 0.95;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-ai {
+  background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-ai:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Step Wizard Progress Bar */
+.wizard-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.wizard-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border-color);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.wizard-step-node {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-workspace);
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 0.85rem;
+  z-index: 2;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.wizard-step-node.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: white;
+  box-shadow: 0 0 12px var(--accent-primary);
+}
+
+.wizard-step-node.completed {
+  border-color: var(--accent-success);
+  background: var(--accent-success);
+  color: white;
+}
+
+/* Inputs & Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+input, textarea, select {
+  background-color: rgba(11, 15, 25, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  background-color: rgba(11, 15, 25, 0.8);
+}
+
+/* Optimize AI Prompt Input Overlay */
+.ai-helper-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(217, 70, 239, 0.05) 100%);
+  border: 1px dashed rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ai-helper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #c084fc;
+  font-weight: 600;
+}
+
+/* Security and Settings Sidebar / Panel */
+.settings-panel {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+/* A4 Print Sheet styling for CV Preview (Realistic PDF preview) */
+/* A4 Print Sheet styling for CV Preview (Realistic PDF preview) */
+.cv-paper {
+  background-color: #ffffff;
+  color: #1e293b;
+  width: 210mm; /* A4 standard width */
+  min-height: 297mm; /* A4 standard height */
+  padding: 15mm 15mm 12mm 15mm; /* Reduced padding for single-page optimization */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  font-family: 'Inter', -apple-system, sans-serif;
+  line-height: 1.35;
+  font-size: 9pt;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.cv-header {
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.cv-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.15rem 0;
+  letter-spacing: -0.5px;
+}
+
+.cv-title {
+  font-size: 10pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #475569;
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.cv-contacts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  font-size: 8.5pt;
+  color: #475569;
+}
+
+.cv-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cv-contact-dot {
+  color: #cbd5e1;
+  font-weight: bold;
+  user-select: none;
+}
+
+.cv-section {
+  margin-bottom: 0.9rem;
+}
+
+.cv-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0f172a;
+  border-bottom: 1.5px solid #0f172a; /* Stronger divider line */
+  padding-bottom: 0.15rem;
+  margin-bottom: 0.4rem;
+  margin-top: 0;
+}
+
+.cv-experience-item, .cv-project-item {
+  margin-bottom: 0.4rem;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 9.5pt;
+}
+
+.cv-item-subheader {
+  display: flex;
+  justify-content: space-between;
+  font-style: italic;
+  color: #475569;
+  font-size: 9pt;
+  margin-top: 0.05rem;
+}
+
+.cv-bullets {
+  margin: 0.15rem 0 0 1.25rem;
+  padding: 0;
+}
+
+.cv-bullets li {
+  margin-bottom: 0.15rem;
+  color: #334155;
+  font-size: 9pt;
+}
+
+.cv-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cv-skill-tag {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 8.5pt;
+  font-weight: 500;
+}
+
+/* Accent Themes for Resume (Strictly professional dark slate/black) */
+.cv-paper {
+  --cv-accent-color: #0f172a;
+  --cv-light-accent: #f1f5f9;
+}
+
+/* Template styles */
+/* 1. Tech/Modern Template */
+.cv-paper.template-tech .cv-header {
+  border-bottom: 2px solid var(--cv-accent-color);
+}
+.cv-paper.template-tech .cv-name {
+  color: var(--cv-accent-color);
+}
+.cv-paper.template-tech .cv-section-title {
+  color: var(--cv-accent-color);
+  border-bottom-color: var(--cv-accent-color);
+}
+.cv-paper.template-tech .cv-skill-tag {
+  background-color: var(--cv-light-accent);
+  border-color: rgba(0, 0, 0, 0.05);
+  color: var(--cv-accent-color);
+}
+
+/* 2. Elegant Academic (Times-like serif body, minimal lines) */
+.cv-paper.template-elegant {
+  font-family: 'Georgia', serif;
+}
+.cv-paper.template-elegant .cv-name {
+  color: var(--cv-accent-color);
+  font-family: 'Georgia', serif;
+}
+.cv-paper.template-elegant .cv-section-title {
+  color: var(--cv-accent-color);
+  border-bottom: 1px solid var(--cv-accent-color);
+  font-family: 'Georgia', serif;
+}
+.cv-paper.template-elegant .cv-header {
+  border-bottom: 1px solid var(--cv-accent-color);
+}
+.cv-paper.template-elegant .cv-skill-tag {
+  background-color: transparent;
+  border: 1px solid var(--cv-accent-color);
+  color: var(--cv-accent-color);
+}
+
+/* Responsive Grid / Column adjustments for app layout */
+@media (max-width: 1100px) {
+  .workspace-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow-y: auto;
+  }
+  .workspace-left, .workspace-right {
+    height: auto;
+    overflow-y: visible;
+  }
+  .app-container {
+    height: auto;
+    overflow: auto;
+  }
+}
+
+/* Toggle Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255,255,255,0.1);
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-primary);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* Loading animations */
+.pulse {
+  animation: pulse-animation 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-animation {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Print Overrides */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .app-header, .workspace-left, .btn, .ai-helper-box, .settings-panel, .workspace-right::before, .no-print {
+    display: none !important;
+  }
+  .workspace-layout {
+    display: block !important;
+    height: auto !important;
+  }
+  .workspace-right {
+    padding: 0 !important;
+    background: #ffffff !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  .cv-paper {
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+}
